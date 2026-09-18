@@ -1,5 +1,12 @@
 # Communication
 
+<!-- verify:context
+using Birko.Communication.REST;
+RestClient client = null!;
+string body = string.Empty;
+string tenantId = string.Empty;
+-->
+
 Eighteen projects for talking to other systems — over the network, or over a wire to hardware. Use
 only what you need; they are independent of the data layer.
 

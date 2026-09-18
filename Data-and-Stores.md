@@ -1,5 +1,17 @@
 # Data and Stores
 
+<!-- verify:context
+public class Product : AbstractModel
+{
+    public string Name { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public bool Discontinued { get; set; }
+}
+var store = new InMemoryStore<Product>();
+var a = new Product(); var b = new Product(); var c = new Product();
+var id1 = Guid.NewGuid(); var id2 = Guid.NewGuid();
+-->
+
 One store API, thirteen backends. Your model and your calls stay the same; only the store class and
 its settings change.
 
@@ -26,6 +38,7 @@ server. You can change later — that is the point of the abstraction.
 
 ## The same code, three backends
 
+<!-- verify:skip declares `store` three times on purpose, to contrast the backends -->
 ```csharp
 // tests
 var store = new InMemoryStore<Product>();
@@ -50,9 +63,14 @@ store.Read(x => x.Price < 10m, null, null, null);
 store.Read(x => x.Name.Contains("widget"), null, null, null);
 store.Read(x => x.Price > 5m && x.Name.StartsWith("A"), null, null, null);
 
-var ids = new[] { id1, id2 };
+var ids = new List<Guid?> { id1, id2 };         // List, not array - and Guid? - see below
 store.Read(x => ids.Contains(x.Guid), null, null, null);
 ```
+
+⚠️ **Use a `List<T>`, not an array, for set membership.** On .NET 9+ `array.Contains(x)` binds to
+`MemoryExtensions.Contains(ReadOnlySpan<T>, T)`, and a ref struct cannot appear in an expression tree,
+so the filter will not compile. A `List<T>` binds to `Enumerable.Contains` and works.
+(`AbstractModel.Guid` is `Guid?`, so the list element type is `Guid?` too.)
 
 ⚠️ **Not every expression translates on every backend.** A filter that a backend cannot express
 raises `NotSupportedException` rather than silently returning wrong rows — that is deliberate, and

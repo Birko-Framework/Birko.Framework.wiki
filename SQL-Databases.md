@@ -1,5 +1,12 @@
 # SQL Databases
 
+<!-- verify:context
+public class Widget : AbstractDatabaseModel { public string Name { get; set; } = string.Empty; }
+var store = new AsyncSQLiteStore<Widget>();
+var a = new Widget(); var b = new Widget();
+using Birko.Data.Patterns.Schema;
+-->
+
 Five providers, one model. Birko creates your tables from attributes, so there is no schema file to
 maintain to get started.
 
@@ -26,7 +33,7 @@ public class Product : AbstractDatabaseModel
     [MaxLengthField(200), RequiredField]
     public string Name { get; set; } = string.Empty;
 
-    [MaxLengthField(50), IndexedField]
+    [MaxLengthField(50), IndexedField("ix_product_sku")]
     public string Sku { get; set; } = string.Empty;
 
     [PrecisionField(18), ScaleField(2)]
@@ -53,7 +60,7 @@ public class Product : AbstractDatabaseModel
 | `[PrimaryField]` | primary key |
 | `[UniqueField]` | unique constraint |
 | `[IncrementField]` | auto-increment |
-| `[IndexedField]` | single-column index |
+| `[IndexedField("ix_name")]` | single-column index — **the name is required** |
 | `[CompositeIndex(name, …props, IsUnique =)]` | multi-column index, declared on the class |
 | `[NamedField("col")]` | map to a different column name |
 | `[UtcField]` | store a true instant; reads back as `Kind = Utc` |
@@ -96,14 +103,31 @@ if that matters.
 For controlled schema change, `Birko.Data.Migrations.SQL`:
 
 ```csharp
+using Birko.Data.Migrations;
+using Birko.Data.Migrations.Context;
+using Birko.Data.Patterns.Schema;
+
 public class AddProductSku : IMigration
 {
-    public long Version => 20260101_0001;
+    public long Version => 202601010001;
+    public string Name => "AddProductSku";
+    public string Description => "Adds the Sku column to Products";
+    public DateTime CreatedAt => new(2026, 1, 1);
 
     public void Up(IMigrationContext ctx) =>
-        ctx.Schema.AlterCollection("Products").AddField("Sku", FieldType.String, maxLength: 50).Build();
+        ctx.Schema.CreateCollection("Products")
+                  .WithField("Guid", FieldType.Guid, isPrimary: true)
+                  .WithField("Name", FieldType.String, maxLength: 200, isRequired: true)
+                  .WithField("Price", FieldType.Decimal, precision: 18, scale: 2)
+                  .Build();
+
+    public void Down(IMigrationContext ctx) { /* drop, if your backend supports it */ }
 }
 ```
+
+All six members are required: `Version`, `Name`, `Description`, `CreatedAt`, `Up` and `Down`.
+`IMigrationContext` is in `Birko.Data.Migrations.Context`, and `FieldType` in `Birko.Data.Patterns.Schema`.
+⚠️ `ISchemaBuilder` offers **`CreateCollection`** and **`CreateIndex`** — there is no `AlterCollection`.
 
 The runner records applied versions in its own table. Migration backends also exist for MongoDB,
 ElasticSearch, RavenDB, CosmosDB, InfluxDB and TimescaleDB.

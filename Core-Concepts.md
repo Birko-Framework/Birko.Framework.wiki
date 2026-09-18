@@ -1,5 +1,17 @@
 # Core Concepts
 
+<!-- verify:context
+public class Product : AbstractModel
+{
+    public string Name { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public bool Discontinued { get; set; }
+}
+var store = new InMemoryStore<Product>();
+var product = new Product();
+var a = new Product(); var b = new Product(); var c = new Product();
+-->
+
 Four ideas carry most of Birko. Learn these and the rest of the framework reads naturally.
 
 ## 1. Model — your data
@@ -65,8 +77,8 @@ var n       = store.Count();
 Not `Store` with async methods — **different classes**:
 
 ```csharp
-new SQLiteStore<Product>()        // sync
-new AsyncSQLiteStore<Product>()   // async: CreateAsync, ReadAsync, …
+var store      = new SQLiteStore<Product>();        // sync
+var asyncStore = new AsyncSQLiteStore<Product>();   // async: CreateAsync, ReadAsync, …
 ```
 
 ### Bulk operations

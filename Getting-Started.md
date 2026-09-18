@@ -1,5 +1,13 @@
 # Getting Started
 
+<!-- verify:context
+public class Product : AbstractDatabaseModel
+{
+    public string Name { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+}
+-->
+
 Working CRUD against a real SQLite database, in about ten minutes. Every snippet below was compiled
 and run before being written down.
 
@@ -111,7 +119,7 @@ use — no migration needed to get started.
 | `[PrecisionField(p)]`, `[ScaleField(s)]` | `DECIMAL(p,s)` — **use both**, or you get whole numbers |
 | `[RequiredField]` | `NOT NULL` |
 | `[UniqueField]`, `[PrimaryField]` | constraints |
-| `[IndexedField]`, `[CompositeIndex(...)]` | indexes |
+| `[IndexedField("ix_name")]`, `[CompositeIndex(...)]` | indexes — both take a name |
 | `[UtcField]` | store a `DateTime` as a true instant, read back as UTC |
 | `[NamedField("col")]` | different column name |
 | `[IgnoreField]` | don't persist this property |

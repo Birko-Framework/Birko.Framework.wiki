@@ -1,5 +1,16 @@
 # Security
 
+<!-- verify:context
+using Birko.Security;
+using Birko.Security.Jwt;
+JwtTokenProvider provider = null!;
+IPasswordHasher hasher = null!;
+ISecretProvider secretProvider = null!;
+Guid userId = Guid.NewGuid();
+Guid tenantId = Guid.NewGuid();
+string plainPassword = string.Empty;
+-->
+
 Tokens, password hashing, and somewhere safe to keep secrets.
 
 | Project | For |
@@ -16,7 +27,7 @@ Tokens, password hashing, and somewhere safe to keep secrets.
 ## JWT
 
 ```csharp
-var provider = new JwtTokenProvider(settings);
+// provider: JwtTokenProvider, built from your JwtSettings
 
 var token = provider.GenerateToken(new Dictionary<string, string>
 {
@@ -48,8 +59,8 @@ comparison has to be constant-time.
 Both Vault and Azure Key Vault expose the same provider shape, so which one you use is configuration:
 
 ```csharp
-var secret  = await provider.GetSecretAsync("Db:Password");
-var secrets = await provider.ListSecretsAsync();
+var secret  = await secretProvider.GetSecretAsync("Db:Password");
+var secrets = await secretProvider.ListSecretsAsync();
 ```
 
 `Birko.Security.Vault.Configuration` plugs Vault into `IConfiguration`, so secrets arrive as ordinary

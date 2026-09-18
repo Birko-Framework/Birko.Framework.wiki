@@ -1,5 +1,14 @@
 # Workflow and Background Jobs
 
+<!-- verify:context
+public class Order { }
+public class SendEmailJob : IJob
+{
+    public Task ExecuteAsync(JobContext context, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
+}
+-->
+
 Two separate things that often appear together: **jobs** run work later, **workflows** track what
 state something is in.
 
@@ -44,6 +53,7 @@ pick a backend — the API above does not change:
 
 **SQL · MongoDB · RavenDB · ElasticSearch · CosmosDB · Redis · JSON · XML**
 
+<!-- verify:skip settings and the backend package are the reader's choice -->
 ```csharp
 var queue = new SqlJobQueue(settings, new SystemDateTimeProvider());
 ```

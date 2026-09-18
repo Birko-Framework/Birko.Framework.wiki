@@ -1,5 +1,12 @@
 # AI and LLM
 
+<!-- verify:context
+using Birko.AI.Providers;
+using Birko.AI.Models;
+using Birko.AI.Tools;
+ILlmProvider inner = null!;
+-->
+
 One interface over fifteen LLM providers, plus agents that can use tools.
 
 ## The providers
@@ -30,6 +37,7 @@ Streaming uses `SendMessageStreamingAsync` with the same arguments.
 
 ### Registering your own
 
+<!-- verify:skip MyProvider is written by the reader -->
 ```csharp
 LlmProviderFactory.Register("my-provider", _ => new MyProvider());
 
@@ -62,6 +70,7 @@ steps — for when one prompt is not enough.
 - **circuit breaker** — stop hammering a failing endpoint
 - **cost tracking** — `CostTrackingService` and `TrackedLlmProvider` record spend per call
 
+<!-- verify:skip costTracker is supplied by the reader's DI container -->
 ```csharp
 var tracked = new TrackedLlmProvider(inner, costTracker);
 ```
