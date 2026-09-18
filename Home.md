@@ -32,9 +32,19 @@ step into framework code in the debugger.
 
 The practical consequence, which trips everyone up once:
 
-> ⚠️ **You cannot hand-pick a few projects.** The dependency graph is dense — asking for SQLite stores
-> pulls in models, view-models, serialization, rules and more. The working reference imports **163 of
-> the 178**. Start from that list and remove things later if you must, rather than building it up.
+> ⚠️ **A project pulls in more than you asked for.** The graph is dense — asking for SQLite stores
+> also needs models, view-models, patterns, rules and helpers, because they reference each other's
+> types directly. You do not import 178 projects to get one, but you rarely import just one either.
+
+Two working references are in the repo, and they bracket the range:
+
+| | Imports | What it is |
+|---|---|---|
+| [`Birko.Sandbox`](https://github.com/Birko-Framework/Birko.Sandbox) | **38 of 178** | A console app touching stores, SQL, migrations, caching, workflow, jobs, health, REST, GraphQL and security |
+| `Birko.Sandbox/Birko.Framework` | **163 of 178** | The compile gate — imports nearly everything, on purpose, to prove the whole framework builds |
+
+**Copy the Sandbox's list and delete what you do not use**, adding back whatever the compiler then
+asks for. Building the list up from nothing means discovering the graph one error at a time.
 
 [[Getting Started]] shows exactly how, with a file you can copy.
 

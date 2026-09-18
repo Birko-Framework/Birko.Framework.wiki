@@ -44,14 +44,18 @@ editing files.
 
 ## 3. Create an aggregator project
 
-> ⚠️ **This is the step people get wrong.** Do not import "just the projects you need". The graph is
-> dense: importing SQLite stores drags in models, view-models, serialization, rules and more, and you
-> discover it one compiler error at a time. *(Measured: ten rounds of adding one project at a time,
-> still not closed.)*
+> ⚠️ **This is the step people get wrong.** Do not build the list up one project at a time. The
+> graph is dense — importing SQLite stores also needs models, view-models, patterns, rules and
+> helpers — and you discover that one compiler error at a time. *(Measured: ten rounds of adding a
+> project and rebuilding, still not closed.)*
 >
-> **Copy the whole list from
-> [Birko.Sandbox's aggregator](https://github.com/Birko-Framework/Birko.Sandbox/blob/main/Birko.Framework/Birko.Framework.csproj)**
-> — 163 imports, known to compile — and delete entries later if you genuinely need a smaller binary.
+> **Start from a list that is known to compile and delete what you do not use:**
+>
+> - [Birko.Sandbox's app csproj](https://github.com/Birko-Framework/Birko.Sandbox/blob/main/Birko.Sandbox.csproj)
+>   — **38 imports**, covering stores, SQL, migrations, caching, workflow, jobs, health, REST,
+>   GraphQL and security. This is the better starting point for most applications.
+> - [Birko.Sandbox's compile gate](https://github.com/Birko-Framework/Birko.Sandbox/blob/main/Birko.Framework/Birko.Framework.csproj)
+>   — **163 imports**, i.e. nearly everything. Use it if you would rather delete than add.
 
 Make one project that imports Birko, and have your other projects reference **it**:
 
