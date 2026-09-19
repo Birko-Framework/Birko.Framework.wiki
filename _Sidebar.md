@@ -20,5 +20,8 @@
 - [[Desktop XAML]]
 
 ---
+🎨 [**Live component gallery**](https://birko-framework.github.io/Birko.Web.Playground/)
+
+---
 [Code](https://github.com/Birko-Framework/Birko.Framework) ·
 [Example](https://github.com/Birko-Framework/Birko.Sandbox)

@@ -1,5 +1,12 @@
 # Web UI
 
+> ### 🎨 [**See it running → birko-framework.github.io/Birko.Web.Playground**](https://birko-framework.github.io/Birko.Web.Playground/)
+>
+> Every `<b-*>` component live, with its attributes wired to controls so you can flip them and watch
+> the instance react. The same page edits the `--b-*` design tokens and restyles the whole gallery as
+> you type, then exports a paste-ready theme CSS file. Nothing to install — it is the fastest way to
+> find out whether this library suits you.
+
 `Birko.Web` is a **separate repository**:
 [Birko-Framework/Birko.Web](https://github.com/Birko-Framework/Birko.Web). It is TypeScript, not .NET,
 and it is built with esbuild rather than MSBuild.

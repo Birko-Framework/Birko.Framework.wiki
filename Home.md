@@ -21,8 +21,12 @@ whether your data lives in SQLite, PostgreSQL, MongoDB, ElasticSearch or a JSON 
 | Talk to an LLM | One interface over Claude, OpenAI, Gemini, Ollama, Azure | [[AI and LLM]] |
 | Run jobs / state machines | Background job queues and a workflow engine | [[Workflow and Background Jobs]] |
 | Log people in | JWT, OAuth, BCrypt, Vault, Key Vault | [[Security]] |
-| Build a web UI | Web Components, no framework, no build magic | [[Web UI]] |
+| Build a web UI | Web Components, no framework, no build magic | [[Web UI]] · [live gallery](https://birko-framework.github.io/Birko.Web.Playground/) |
 | Build a desktop app | Avalonia-based XAML shell | [[Desktop XAML]] |
+
+> **Nothing to install to look around:** the
+> [**component gallery**](https://birko-framework.github.io/Birko.Web.Playground/) runs the whole
+> `b-*` library in your browser, with a live design-token editor and a theme export.
 
 ## The one idea worth understanding first
 
