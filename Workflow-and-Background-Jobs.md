@@ -29,7 +29,7 @@ var jobId = await queue.EnqueueAsync(new JobDescriptor { JobType = nameof(SendEm
 
 // a worker picks it up
 var job = await queue.DequeueAsync();
-await new SendEmailJob().ExecuteAsync(new JobContext(job!.Id, 1, job.EnqueuedAt));
+await new SendEmailJob().ExecuteAsync(new JobContext(job!.Guid, 1, job.EnqueuedAt));
 await queue.CompleteAsync(jobId);
 ```
 
