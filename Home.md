@@ -3,26 +3,50 @@
 A modular .NET framework for building applications that need to **store data, talk to things, and run
 work in the background** — without rewriting that plumbing for every project and every backend.
 
-It is **178 shared projects** in one repository. You pick the pieces you need, and the same code works
-whether your data lives in SQLite, PostgreSQL, MongoDB, ElasticSearch or a JSON file.
+It is **195 library projects** in one repository, with **185 test projects** beside them. You pick
+the pieces you need, and the same code works whether your data lives in SQLite, PostgreSQL, MongoDB,
+ElasticSearch or a JSON file.
 
 > **New here? Go to [[Getting Started]].** It has you running CRUD against a real database in about ten
-> minutes.
+> minutes. **Looking for one capability?** The [[Module Map]] lists every project by what it is for.
 
 ---
 
 ## What it gives you
 
+### Data
+
 | You want to… | Birko gives you | Page |
 |---|---|---|
-| Save and query objects | One store API over 13 storage backends | [[Data and Stores]] |
-| Use a real SQL database | Attribute-mapped models, 5 providers, migrations | [[SQL Databases]] |
-| Call or serve APIs | REST, gRPC, GraphQL, SOAP, WebSocket, SSE, MQTT | [[Communication]] |
-| Talk to an LLM | One interface over Claude, OpenAI, Gemini, Ollama, Azure | [[AI and LLM]] |
-| Run jobs / state machines | Background job queues and a workflow engine | [[Workflow and Background Jobs]] |
-| Log people in | JWT, OAuth, BCrypt, Vault, Key Vault | [[Security]] |
-| Build a web UI | Web Components, no framework, no build magic | [[Web UI]] · [live gallery](https://birko-framework.github.io/Birko.Web.Playground/) |
-| Build a desktop app | Avalonia-based XAML shell | [[Desktop XAML]] |
+| Save and query objects | One store API over 13 storage backends, sync and async, bulk writes | [[Data and Stores]] |
+| Use a real SQL database | Attribute-mapped models, 5 providers, migrations, transactions | [[SQL Databases]] |
+| Add audit, soft delete, versioning, sync, views | Store decorators and data tooling that work on any backend | [[Data Toolkit]] |
+| Serve many customers from one database | An ambient tenant that scopes every read and write | [[Multi-Tenancy]] |
+| Translate entity fields | Per-culture values stored beside the entity | [[Localization]] |
+| Start from ready-made entities | Products, customers, pricing, inventory, users, SEO | [[Domain Models]] |
+
+### Services
+
+| You want to… | Birko gives you | Page |
+|---|---|---|
+| Call or serve APIs | REST, gRPC, GraphQL, SOAP, WebSocket, SSE — clients and servers | [[Communication]] |
+| Sign people in and decide what they may do | JWT, BCrypt, Google/Microsoft sign-in, permission grants, an OAuth server, Vault | [[Security]] |
+| Talk to an LLM | One interface over 15 providers, tool-using agents, cost and rate limits | [[AI and LLM]] |
+| Run jobs / state machines | Durable job queues on 8 backends and a workflow engine | [[Workflow and Background Jobs]] |
+| Publish events, decouple services | Event bus with a transactional outbox, message queues, CQRS, event sourcing | [[Events and Messaging]] |
+| Send email | SMTP sending with templates and Razor rendering | [[Email and Templates]] |
+| Make reads cheap | In-memory, Redis and two-level caches | [[Caching]] |
+| Know the app is healthy | Health checks for every backend, OpenTelemetry metrics and traces | [[Health and Telemetry]] |
+| Store files and pick a wire format | Local and Azure Blob storage; JSON, MessagePack, Protobuf, YAML | [[Files and Serialization]] |
+| Validate input and run business rules | Fluent validators and a data-driven rule engine | [[Validation and Rules]] |
+| A clock, randomness, structures, Git | Small, testable building blocks | [[Utilities]] |
+
+### UI
+
+| You want to… | Birko gives you | Page |
+|---|---|---|
+| Build a web UI | 67 Web Components, no framework, no build magic | [[Web UI]] · [live gallery](https://birko-framework.github.io/Birko.Web.Playground/) |
+| Build a desktop app | Avalonia-based XAML shell sharing the web's design tokens | [[Desktop XAML]] |
 
 > **Nothing to install to look around:** the
 > [**component gallery**](https://birko-framework.github.io/Birko.Web.Playground/) runs the whole
@@ -38,14 +62,14 @@ The practical consequence, which trips everyone up once:
 
 > ⚠️ **A project pulls in more than you asked for.** The graph is dense — asking for SQLite stores
 > also needs models, view-models, patterns, rules and helpers, because they reference each other's
-> types directly. You do not import 178 projects to get one, but you rarely import just one either.
+> types directly. You do not import 195 projects to get one, but you rarely import just one either.
 
 Two working references are in the repo, and they bracket the range:
 
 | | Imports | What it is |
 |---|---|---|
-| [`Birko.Sandbox`](https://github.com/Birko-Framework/Birko.Sandbox) | **38 of 178** | A console app touching stores, SQL, migrations, caching, workflow, jobs, health, REST, GraphQL and security |
-| `Birko.Sandbox/Birko.Framework` | **163 of 178** | The compile gate — imports nearly everything, on purpose, to prove the whole framework builds |
+| [`Birko.Sandbox`](https://github.com/Birko-Framework/Birko.Sandbox) | **38 of 195** | A console app touching stores, SQL, migrations, caching, workflow, jobs, health, REST, GraphQL and security |
+| `Birko.Sandbox/Birko.Framework` | **178 of 195** | The compile gate — imports nearly everything, on purpose, to prove the whole framework builds; the wiki's code is compiled against it |
 
 **Copy the Sandbox's list and delete what you do not use**, adding back whatever the compiler then
 asks for. Building the list up from nothing means discovering the graph one error at a time.

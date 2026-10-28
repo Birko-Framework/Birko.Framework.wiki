@@ -4,16 +4,30 @@
 - [[Home]]
 - [[Getting Started]]
 - [[Core Concepts]]
+- [[Module Map]]
 
 **Data**
 - [[Data and Stores]]
 - [[SQL Databases]]
+- [[Data Toolkit]]
+- [[Multi-Tenancy]]
+- [[Localization]]
+- [[Domain Models]]
 
 **Services**
 - [[Communication]]
+- [[Security]]
 - [[AI and LLM]]
 - [[Workflow and Background Jobs]]
-- [[Security]]
+- [[Events and Messaging]]
+- [[Email and Templates]]
+- [[Caching]]
+- [[Health and Telemetry]]
+- [[Files and Serialization]]
+
+**Building blocks**
+- [[Validation and Rules]]
+- [[Utilities]]
 
 **UI**
 - [[Web UI]]

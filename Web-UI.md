@@ -16,7 +16,7 @@ Four packages:
 | Package | What it is |
 |---|---|
 | `birko-web-core` | the mini-framework: Web Components, state, HTTP, router, i18n |
-| `birko-web-components` | ~75 `<b-*>` components |
+| `birko-web-components` | 67 `<b-*>` components |
 | `birko-web-shell` | a ready-made application shell |
 | `birko-web-testing` | test helpers |
 
@@ -70,7 +70,7 @@ So the two build systems look in sibling directories. If your bundler cannot fin
 ## Seeing it work
 
 [Birko.Web.Playground](https://github.com/Birko-Framework/Birko.Web.Playground) renders the component
-catalogue and has a headless verification harness — the quickest way to see what the 75 components
+catalogue and has a headless verification harness — the quickest way to see what the 67 components
 look like and how they behave.
 
 ## Design tokens

@@ -104,7 +104,7 @@ Wrap a store to add cross-cutting behaviour:
 | SoftDelete | `DeletedAt` instead of removing rows |
 | Audit | who changed what |
 | Versioned | optimistic concurrency |
-| Cached | read caching |
+| Cached (SQL only) | read caching — a store subclass, `CachedAsyncDataBaseBulkStore`, not a wrapper; see [[Caching]] |
 | Tenant | multi-tenant row scoping |
 | Localization | per-culture text fields |
 
@@ -123,4 +123,5 @@ suppresses a write also suppresses everything inside it.
 ## Next
 
 - [[SQL Databases]] — attributes, indexes, providers, transactions
+- [[Data Toolkit]] — decorators, sync, views and aggregates in depth
 - [[Core Concepts]] — if stores, settings and models still feel unclear
