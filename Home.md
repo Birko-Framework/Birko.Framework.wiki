@@ -69,7 +69,7 @@ Two working references are in the repo, and they bracket the range:
 | | Imports | What it is |
 |---|---|---|
 | [`Birko.Sandbox`](https://github.com/Birko-Framework/Birko.Sandbox) | **38 of 195** | A console app touching stores, SQL, migrations, caching, workflow, jobs, health, REST, GraphQL and security |
-| `Birko.Sandbox/Birko.Framework` | **178 of 195** | The compile gate — imports nearly everything, on purpose, to prove the whole framework builds; the wiki's code is compiled against it |
+| `Birko.Sandbox/Birko.Framework` | **188 of 195** | The compile gate — imports nearly everything, on purpose, to prove the whole framework builds; the wiki's code is compiled against it |
 
 **Copy the Sandbox's list and delete what you do not use**, adding back whatever the compiler then
 asks for. Building the list up from nothing means discovering the graph one error at a time.

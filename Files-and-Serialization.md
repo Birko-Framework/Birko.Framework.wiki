@@ -189,9 +189,10 @@ overloads when you actually want the bytes.
 `[ProtoContract]` / `[ProtoMember]`. The MessagePack serializer defaults to the contractless resolver,
 so plain classes work — at the cost of writing property names into every payload.
 
-<!-- verify:skip project not in the Sandbox import list -->
 ```csharp
 using Birko.Serialization.Yaml;
+
+public class AppConfig { public string Name { get; set; } = string.Empty; public int Port { get; set; } }
 
 ISerializer yaml = new YamlDotNetSerializer();   // camelCase, ignores unknown keys when reading
 var config = yaml.Deserialize<AppConfig>(File.ReadAllText("app.yaml"));

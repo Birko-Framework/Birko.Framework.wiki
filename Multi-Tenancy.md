@@ -176,7 +176,6 @@ scope its read too.
 An event published in a request is often handled later, on a background thread, where there is no
 request and no tenant. `Birko.EventBus.Tenant` closes that gap:
 
-<!-- verify:skip Birko.EventBus.Tenant is not in the Sandbox import list the snippet build compiles against -->
 ```csharp
 using Birko.EventBus.Tenant;
 

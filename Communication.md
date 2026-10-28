@@ -185,9 +185,12 @@ WebSocket **proxy** endpoint for relaying to an upstream.
 
 ## GraphQL and gRPC
 
-<!-- verify:skip project not in the Sandbox import list -->
 ```csharp
 using Birko.Communication.GraphQL;
+
+public class ProductsPage  { public List<ProductRow> Products { get; set; } = new(); }
+public class ProductRow   { public string Id { get; set; } = ""; public string Name { get; set; } = ""; }
+public class PriceChanged { public string Id { get; set; } = ""; public decimal Price { get; set; } }
 
 var gql = GraphQLClient.GetClient("https://api.example.com/graphql");   // cached per endpoint
 var response = await gql.QueryAsync<ProductsPage>(
@@ -196,10 +199,15 @@ var response = await gql.QueryAsync<ProductsPage>(
 
 if (response.HasErrors) { /* response.Errors */ }
 
-await using var sub = await gql.SubscribeAsync<PriceChanged>("subscription { priceChanged { id price } }");
+using var sub = await gql.SubscribeAsync<PriceChanged>("subscription { priceChanged { id price } }");
+var updates = sub.AsObservable();     // attach your IObserver<PriceChanged>
+await sub.UnsubscribeAsync();         // sends the stop message; Dispose closes the socket
 ```
 
-<!-- verify:skip project not in the Sandbox import list; Greeter is generated from the reader's .proto -->
+⚠️ **A subscription is `IDisposable`, not `IAsyncDisposable`** — `using`, not `await using`. Call
+`UnsubscribeAsync()` first if the server should hear that you left.
+
+<!-- verify:skip Greeter is generated from the reader's .proto -->
 ```csharp
 using Birko.Communication.gRPC;
 
