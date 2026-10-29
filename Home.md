@@ -46,7 +46,7 @@ ElasticSearch or a JSON file.
 | You want to… | Birko gives you | Page |
 |---|---|---|
 | Build a web UI | 67 Web Components, no framework, no build magic | [[Web UI]] · [live gallery](https://birko-framework.github.io/Birko.Web.Playground/) |
-| Build a desktop app | Avalonia-based XAML shell sharing the web's design tokens | [[Desktop XAML]] |
+| Build a desktop app | Avalonia-based XAML shell sharing the web's design tokens | [[Desktop XAML]] · [download the gallery](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest) |
 
 > **Nothing to install to look around:** the
 > [**component gallery**](https://birko-framework.github.io/Birko.Web.Playground/) runs the whole

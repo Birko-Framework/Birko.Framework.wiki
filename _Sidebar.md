@@ -36,6 +36,8 @@
 ---
 🎨 [**Live component gallery**](https://birko-framework.github.io/Birko.Web.Playground/)
 
+🖥 [**Desktop gallery (download)**](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest)
+
 ---
 [Code](https://github.com/Birko-Framework/Birko.Framework) ·
 [Example](https://github.com/Birko-Framework/Birko.Sandbox)

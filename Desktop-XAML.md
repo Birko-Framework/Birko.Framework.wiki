@@ -3,6 +3,13 @@
 A desktop UI built on **Avalonia**, sharing its design language with [[Web UI]] — the same tokens
 generate both, so a desktop app and a web app look like the same product.
 
+> ### 🖥 [**Download the gallery app →**](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest)
+>
+> Every Birko.Xaml control, live, in all four themes — built on every change for **Windows, Linux and macOS**, no .NET
+> install needed. The desktop twin of the web [component gallery](https://birko-framework.github.io/Birko.Web.Playground/).
+
+![The Birko.Xaml gallery — Controls, light theme](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/gallery-light-controls.png)
+
 Three projects:
 
 | Project | What it is |
@@ -44,8 +51,30 @@ against a fresh generation from `tokens.json`. Edit the tokens and regenerate.
 
 ## Seeing it work
 
-[Birko.Xaml.Gallery](https://github.com/Birko-Framework/Birko.Xaml.Gallery) is a runnable gallery of
-the controls and themes.
+[Birko.Xaml.Gallery](https://github.com/Birko-Framework/Birko.Xaml.Gallery) shows every control in a card that says what
+it is, which Birko.Web component it matches, and how it is written in AXAML. Its header is Birko's own ribbon: pick a
+section, switch the theme, open the links.
+
+| System | Download (latest build) |
+|---|---|
+| Windows x64 | [Birko.Xaml.Gallery-win-x64.zip](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/Birko.Xaml.Gallery-win-x64.zip) — unzip, run `Birko.Xaml.Gallery.exe` |
+| Linux x64 | [Birko.Xaml.Gallery-linux-x64.tar.gz](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/Birko.Xaml.Gallery-linux-x64.tar.gz) — `tar -xzf`, run `./Birko.Xaml.Gallery/Birko.Xaml.Gallery` |
+| macOS (Apple Silicon) | [Birko.Xaml.Gallery-osx-arm64.zip](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/Birko.Xaml.Gallery-osx-arm64.zip) — unzip, then `xattr -dr com.apple.quarantine Birko.Xaml.Gallery && ./Birko.Xaml.Gallery/Birko.Xaml.Gallery` |
+
+⚠️ **The builds are not code-signed.** Windows SmartScreen asks once ("More info → Run anyway"); macOS refuses the file
+until the quarantine flag is cleared as shown.
+
+The same build in other themes and sections — CI renders them headlessly on every push, so these are always current:
+
+| Dark | Neon | Finstat |
+|---|---|---|
+| ![Dark](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/gallery-dark-controls.png) | ![Neon](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/gallery-neon-controls.png) | ![Finstat](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/gallery-finstat-controls.png) |
+
+| Viewers — object tree, XML, JSON diff | Composites — expander, kanban, chart |
+|---|---|
+| ![Viewers](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/gallery-light-viewers.png) | ![Composites](https://github.com/Birko-Framework/Birko.Xaml.Gallery/releases/latest/download/gallery-light-composites.png) |
+
+From source: `dotnet run --project Birko.Xaml.Gallery`, in the `Birko/Consumers` + `Birko/Framework` layout.
 
 ## Next
 
