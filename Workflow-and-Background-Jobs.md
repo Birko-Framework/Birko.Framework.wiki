@@ -241,13 +241,17 @@ and `instance.History` keeps the full trail.
 
 ## Persisting instances
 
-`IWorkflowInstanceStore<TData>` keeps instances between requests. Here with the JSON-file backend; the
-calls are identical on SQL, MongoDB, RavenDB, ElasticSearch, CosmosDB and XML:
+`IWorkflowInstanceStore<TData>` keeps instances between requests. `FactoryWorkflowInstanceStore` runs over any
+backend's store factory; here the JSON-file backend, and the calls are identical on SQL, MongoDB, RavenDB,
+ElasticSearch, CosmosDB, XML and InMemory:
 
 ```csharp
-using Birko.Workflow.JSON;
+using Birko.Data.JSON.Stores;
+using Birko.Data.Stores;
+using Birko.Workflow.Stores;
 
-var instances = new JsonWorkflowInstanceStore<Order>(new Birko.Configuration.Settings(@"C:\data", "workflows"));
+var factory = StoreFactory.Create("Json", "data/workflows", p => p.AddJson());
+var instances = new FactoryWorkflowInstanceStore<Order>(factory);
 
 await instances.SaveAsync(workflow.Name, instance);
 
@@ -255,7 +259,7 @@ var loaded = await instances.LoadAsync(instance.InstanceGuid);
 var unpaid = await instances.FindByStateAsync(workflow.Name, "New");
 ```
 
-SQL is the same shape with a connector type: `new SqlWorkflowInstanceStore<PostgreSQLConnector, Order>(settings)`.
+SQL is the same with that backend's factory: `StoreFactory.Create("PostgreSQL", connectionString, p => p.AddPostgreSQL())`.
 
 ⚠️ All workflows share one table or collection per backend, so **every query takes the workflow name**.
 Saving an instance under a different name than it was stored with is refused rather than silently

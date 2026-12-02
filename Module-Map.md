@@ -21,7 +21,7 @@ The largest area, because every capability is repeated per storage backend.
 | Migrations | `Data.Migrations` + `.SQL`, `.MongoDB`, `.RavenDB`, `.ElasticSearch`, `.CosmosDB`, `.InfluxDB`, `.TimescaleDB` | versioned schema changes, per backend | [[SQL Databases]] |
 | Decorators | `Data.Composition` | timestamp, soft delete, audit, versioning, caching around any store | [[Data Toolkit]] |
 | Views and view models | `Data.Views`, `Data.ViewModel` + per-backend `.Views` / `.ViewModel` / `.View` | read-only projections, model ↔ view-model mapping | [[Data Toolkit]] |
-| Sync | `Data.Sync` + `.Sql`, `.MongoDb`, `.RavenDB`, `.ElasticSearch`, `.CosmosDB`, `.Json`, `.Xml`, `.Tenant` | copy and reconcile data between two stores | [[Data Toolkit]] |
+| Sync | `Data.Sync` + `.Tenant` | copy and reconcile data between two stores | [[Data Toolkit]] |
 | Aggregates, processors, tagging | `Data.Aggregates`, `Data.Processors`, `Data.Tagging` | relational rows ↔ nested documents, XML/CSV/HTTP/ZIP stream pipelines, tags on any entity | [[Data Toolkit]] |
 | Event sourcing | `Data.EventSourcing`, `.SQL` | an event-sourced store | [[Events and Messaging]] |
 | Multi-tenancy | `Data.Tenant` | ambient tenant, tenant-scoped stores, middleware | [[Multi-Tenancy]] |
@@ -33,11 +33,11 @@ The largest area, because every capability is repeated per storage backend.
 | Area | Projects | What it does | Page |
 |---|---|---|---|
 | **Communication** (21) | `Communication`, `.REST` (+`.Server`), `.gRPC` (+`.Server`), `.GraphQL`, `.SOAP`, `.WebSocket`, `.SSE` (+`.AspNetCore`), `.OAuth`, `.OAuth.Providers`, `.OAuth.OpenIdConnect`, `.AspNetCore`, `.Network`, `.Modbus`, `.Bluetooth`, `.NFC`, `.IR`, `.Camera`, `.Hardware` | call and serve APIs, sign people in with Google/Microsoft, talk to devices | [[Communication]] |
-| **Security** (15) | `Security`, `.Jwt`, `.BCrypt`, `.Grants` (+`.AspNetCore`, `.SQL`), `.OAuth.Server` (+`.AspNetCore`, `.InMemory`, `.SqLite`), `.Vault` (+`.Configuration`), `.AzureKeyVault`, `.AspNetCore`, `.NFC` | tokens, hashing, permissions, being an OAuth server, secrets | [[Security]] |
+| **Security** (15) | `Security`, `.Jwt`, `.BCrypt`, `.Grants` (+`.AspNetCore`, `.Stores`), `.OAuth.Server` (+`.AspNetCore`, `.InMemory`, `.SqLite`), `.Vault` (+`.Configuration`), `.AzureKeyVault`, `.AspNetCore`, `.NFC` | tokens, hashing, permissions, being an OAuth server, secrets | [[Security]] |
 | **AI** (7) | `AI.Contracts`, `AI`, `AI.Providers`, `AI.Agents`, `AI.Orchestration`, `AI.Resilience` (+`.Data`) | one interface over 15 LLM providers, agents, cost and rate control | [[AI and LLM]] |
 | **Background jobs** (10) | `BackgroundJobs`, `.Hosting` + `.SQL`, `.MongoDB`, `.RavenDB`, `.ElasticSearch`, `.CosmosDB`, `.Redis`, `.JSON`, `.XML` | durable job queues, retries, schedules | [[Workflow and Background Jobs]] |
-| **Workflow** (8) | `Workflow` + `.SQL`, `.MongoDB`, `.RavenDB`, `.ElasticSearch`, `.CosmosDB`, `.JSON`, `.XML` | state machines with guards and actions | [[Workflow and Background Jobs]] |
-| **Event bus** (6) | `EventBus`, `.Outbox`, `.Outbox.SQL`, `.MessageQueue`, `.EventSourcing`, `.Tenant` | in-process and distributed publish/subscribe, transactional outbox | [[Events and Messaging]] |
+| **Workflow** (2) | `Workflow` + `.Stores` | state machines with guards and actions | [[Workflow and Background Jobs]] |
+| **Event bus** (6) | `EventBus`, `.Outbox`, `.Outbox.Stores`, `.MessageQueue`, `.EventSourcing`, `.Tenant` | in-process and distributed publish/subscribe, transactional outbox | [[Events and Messaging]] |
 | **Message queue** (4) | `MessageQueue` + `.InMemory`, `.Redis`, `.MQTT` | point-to-point and pub/sub queues | [[Events and Messaging]] |
 | **CQRS** (1) | `CQRS` | commands, queries, a mediator and pipeline behaviours | [[Events and Messaging]] |
 | **Messaging** (2) | `Messaging`, `.Razor` | email over SMTP, templates, Razor rendering | [[Email and Templates]] |
@@ -91,7 +91,7 @@ Start from the [Sandbox](https://github.com/Birko-Framework/Birko.Sandbox)'s lis
 | App | Typical additions on top of the store layer |
 |---|---|
 | Web API | `Communication.AspNetCore`, `Security.Jwt`, `Security.Grants.AspNetCore`, `Data.Tenant`, `Health`, `Telemetry.OpenTelemetry`, `Validation` |
-| Worker service | `BackgroundJobs.Hosting` + one job backend, `EventBus.Outbox.SQL`, `MessageQueue.Redis`, `Messaging` |
+| Worker service | `BackgroundJobs.Hosting` + one job backend, `EventBus.Outbox.Stores`, `MessageQueue.Redis`, `Messaging` |
 
 Hardware projects (`Communication.Bluetooth`, `.Camera`, `.Modbus`, …) and AI projects bring heavy
 dependencies — if only one of your apps needs them, put them in a second aggregator.

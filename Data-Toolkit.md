@@ -12,7 +12,6 @@ using Birko.Data.InMemory.Stores;
 using Birko.Data.Sync;
 using Birko.Data.Sync.Stores;
 using Birko.Data.Sync.Models;
-using Birko.Data.Sync.Json.Models;
 using Birko.Data.Views;
 using Birko.Data.Aggregates.Core;
 using Birko.Data.Processors;
@@ -57,7 +56,7 @@ IAsyncBulkStore<Order> orders = raw;
 ITenantContext tenants = new TenantContext();
 IAsyncBulkStore<Order> local = null!;
 IAsyncBulkStore<Order> remote = null!;
-IAsyncSyncKnowledgeItemStore<JsonSyncKnowledgeItem> knowledge = null!;
+IAsyncSyncKnowledgeItemStore<SyncKnowledgeItem> knowledge = null!;
 ITagService tags = null!;
 IServiceCollection services = null!;
 Guid orderId = Guid.NewGuid();
@@ -73,7 +72,7 @@ work against any store.
 | `Birko.Data.Composition` | `StoreWrapperBuilder` — assembles the right decorator chain for a model |
 | `Birko.Data.Repositories` | repositories over stores, with DI registration |
 | `Birko.Data.ViewModel` | repositories that map a view model to a stored model |
-| `Birko.Data.Sync` (+ 7 backends) | one- or two-way synchronisation between two stores |
+| `Birko.Data.Sync` | one- or two-way synchronisation between two stores; its knowledge store runs on any backend |
 | `Birko.Data.Views` (+ 5 backends) | read-only joined and aggregated projections |
 | `Birko.Data.Aggregates` | a root entity with its children, flattened and expanded |
 | `Birko.Data.Processors` | streaming CSV / XML import, from a file, a ZIP or a URL |
@@ -217,7 +216,7 @@ cached or in-memory store cannot be changed behind the repository's back.
 Keep two stores in step — a local SQLite file and a server, an on-premises database and a cloud copy:
 
 ```csharp
-var sync = new AsyncSyncProvider<IAsyncBulkStore<Order>, Order, JsonSyncKnowledgeItem>(
+var sync = new AsyncSyncProvider<IAsyncBulkStore<Order>, Order, SyncKnowledgeItem>(
     local, remote, knowledge);
 
 var preview = await sync.PreviewAsync(new SyncOptions());          // what would change
@@ -232,8 +231,8 @@ Console.WriteLine($"{result.Created} created, {result.Updated} updated, {result.
 ```
 
 The **knowledge store** remembers what was synced when, per entity and per `Scope`, which is what makes
-the next run incremental. There is one per backend — **SQL, MongoDB, RavenDB, ElasticSearch, CosmosDB,
-JSON, XML** (`Birko.Data.Sync.*`) — and it does not have to match the stores being synced.
+the next run incremental. It is `AsyncSyncKnowledgeStore` over any backend's store factory —
+`new AsyncSyncKnowledgeStore(factory)`, in `Birko.Data.Sync` — and it does not have to match the stores being synced.
 
 - `NewestWins` compares `UpdatedAt`, so give synced models a timestamp (`AbstractLogModel`) and let the
   Timestamp decorator maintain it.

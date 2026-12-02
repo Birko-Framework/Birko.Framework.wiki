@@ -190,10 +190,10 @@ and nobody would notice.
 Publishing after a database write has a gap: the write commits, the process dies, the event is lost. The
 outbox closes it by **writing the event to a table** and publishing it later from a background processor.
 
-<!-- verify:skip the SQL outbox needs a connector type and settings the reader chooses -->
+<!-- verify:skip the outbox needs a store factory over the database the reader chooses -->
 ```csharp
 services.AddDistributedEventBus();
-services.AddOutbox(_ => new SqlOutboxStore<PostgreSQLConnector>(sqlSettings),
+services.AddOutbox(storeFactory,            // Birko.EventBus.Outbox.Stores, over your database
                    o => o.PollingInterval = TimeSpan.FromSeconds(2));
 services.AddOutboxEventBus();            // IEventBus.PublishAsync now writes to the outbox
 ```
@@ -206,7 +206,12 @@ after a crash it goes out again. The alternative order loses events instead. Mak
 turn on `AddEventDeduplication`.
 
 ⚠️ An `InMemoryOutboxStore` gives you the shape but not the guarantee — an outbox that does not outlive
-the process is a queue with extra steps. Use `SqlOutboxStore<DB>` in production.
+the process is a queue with extra steps. Use `AddOutbox(storeFactory)` in production.
+
+⚠️ **The outbox is only atomic inside the business write's transaction.** On SQL, MongoDB and RavenDB the outbox
+entry joins the unit of work the business write runs in, on the same database, and rolls back with it
+(measured). Cosmos DB, Elasticsearch and InMemory cannot, so they need `allowNonTransactional: true`; JSON
+and XML are refused.
 
 ---
 

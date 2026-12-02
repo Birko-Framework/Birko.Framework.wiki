@@ -37,7 +37,7 @@ a client of someone else's identity provider.
 | `.BCrypt` | BCrypt password hashing |
 | `.AspNetCore` | JWT bearer auth, `ICurrentUser`, `RequirePermission`, tenant resolution |
 | `.Grants` | **who may do what to which resource** — roles, sharing, invitations |
-| `.Grants.AspNetCore`, `.Grants.SQL` | `RequireGrant` endpoint filter; grant tables on any SQL provider |
+| `.Grants.AspNetCore`, `.Grants.Stores` | `RequireGrant` endpoint filter; grant stores on any backend that can claim atomically |
 | `.OAuth.Server` (+ `.AspNetCore`, `.InMemory`, `.SqLite`) | **be** an OAuth 2.1 authorization server |
 | `.Vault`, `.Vault.Configuration` | HashiCorp Vault secrets |
 | `.AzureKeyVault` | Azure Key Vault secrets |
@@ -151,9 +151,10 @@ The answers follow one rule: **401** when not signed in, **403** when the caller
 resource but not do this, **404** when they may not even read it — the same answer as a resource that
 does not exist, so ids cannot be probed.
 
-Storage is yours: register an `IResourceGrantStore` and `IInvitationStore`. `Birko.Security.Grants.SQL`
-ships `SqlResourceGrantStore<DB>` / `SqlInvitationStore<DB>` for any SQL provider, and
-`GrantSqlIndexes.EnsureAsync(...)` creates the lookup indexes.
+Storage is yours: register an `IResourceGrantStore` and `IInvitationStore`. `Birko.Security.Grants.Stores`
+registers both over any backend's store factory that can claim atomically (`services.AddBirkoGrantStores(factory)`;
+JSON and XML are refused), and
+`GrantStoreIndexes.EnsureAsync(factory)` creates the lookup indexes.
 
 **Invitations and the first admin.** `IInvitationService.CreateAsync` offers a role to an email
 address; `IGrantSignInService.OnSignInAsync` runs at every sign-in, makes a configured bootstrap

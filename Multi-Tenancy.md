@@ -26,7 +26,7 @@ Guid acme = Guid.NewGuid();
 Guid globex = Guid.NewGuid();
 IAsyncBulkStore<Invoice> local = null!;
 IAsyncBulkStore<Invoice> remote = null!;
-Birko.Data.Sync.Stores.IAsyncSyncKnowledgeItemStore<Birko.Data.Sync.Json.Models.JsonSyncKnowledgeItem> knowledge = null!;
+Birko.Data.Sync.Stores.IAsyncSyncKnowledgeItemStore<Birko.Data.Sync.Models.SyncKnowledgeItem> knowledge = null!;
 -->
 
 One database, many customers, and no customer ever sees another's rows. Birko does this with an
@@ -198,11 +198,11 @@ all tenants.
 ## Sync, per tenant
 
 ```csharp
-using Birko.Data.Sync.Json.Models;
+using Birko.Data.Sync.Models;
 using Birko.Data.Sync.Tenant.Models;
 using Birko.Data.Sync.Tenant.Providers;
 
-var sync = new TenantSyncProvider<IAsyncBulkStore<Invoice>, Invoice, JsonSyncKnowledgeItem>(
+var sync = new TenantSyncProvider<IAsyncBulkStore<Invoice>, Invoice, SyncKnowledgeItem>(
     local, remote, knowledge, tenants);
 
 var result = await sync.SyncAsync(new TenantSyncOptions { TenantGuid = acme });
